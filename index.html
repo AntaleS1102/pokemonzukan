@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ポケモン図鑑</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="pokedex">
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-dot"></span>
+          <span class="logo-dot"></span>
+          <span class="logo-dot"></span>
+        </div>
+
+        <div class="title-block">
+          <h1 class="site-title">ポケモン図鑑</h1>
+          <p class="site-subtitle">Pokédex – Design Mock</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="search-area">
+        <form class="search-form">
+          <div class="field-group">
+            <label for="keyword">なまえ / No.</label>
+            <input
+              id="keyword"
+              type="text"
+              placeholder="例）ピカチュウ / 025"
+            />
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">タイプ</span>
+            <div class="type-badges">
+              <div class="type-badges">
+                <span class="type-badge type-normal" data-type="normal"
+                  >ノーマル</span
+                >
+                <span class="type-badge type-fire" data-type="fire"
+                  >ほのお</span
+                >
+                <span class="type-badge type-water" data-type="water"
+                  >みず</span
+                >
+                <span class="type-badge type-grass" data-type="grass"
+                  >くさ</span
+                >
+                <span class="type-badge type-electric" data-type="electric"
+                  >でんき</span
+                >
+                <span class="type-badge type-bug" data-type="bug">むし</span>
+                <span class="type-badge type-dark" data-type="dark">あく</span>
+                <span class="type-badge type-ghost" data-type="ghost"
+                  >ゴースト</span
+                >
+                <span class="type-badge type-ground" data-type="ground"
+                  >じめん</span
+                >
+                <span class="type-badge type-ice" data-type="ice">こおり</span>
+                <span class="type-badge type-poison" data-type="poison"
+                  >どく</span
+                >
+                <span class="type-badge type-flying" data-type="flying"
+                  >ひこう</span
+                >
+                <span class="type-badge type-fighting" data-type="fighting"
+                  >かくとう</span
+                >
+                <span class="type-badge type-psychic" data-type="psychic"
+                  >エスパー</span
+                >
+                <span class="type-badge type-rock" data-type="rock">いわ</span>
+                <span class="type-badge type-steel" data-type="steel"
+                  >はがね</span
+                >
+                <span class="type-badge type-dragon" data-type="dragon"
+                  >ドラゴン</span
+                >
+                <span class="type-badge type-fairy" data-type="fairy"
+                  >フェアリー</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="sort">ならびかえ</label>
+            <select id="sort">
+              <option>図鑑No. 昇順</option>
+              <option>図鑑No. 降順</option>
+              <option>50音順</option>
+            </select>
+          </div>
+          <button type="button" id="btn-search" class="btn-submit">検索</button>
+        </form>
+      </section>
+      <section class="list-section">
+        <h2 class="section-title">ポケモン一覧</h2>
+        <div id="pokemon-list" class="card-grid"></div>
+      </section>
+
+      ;
+    </main>
+
+    <footer class="footer">
+      <small>© 2025 Pokédex Design Mock</small>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

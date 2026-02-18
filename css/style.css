@@ -1,0 +1,663 @@
+/* ------------------------------
+   リセット & ベース
+------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "Helvetica Neue",
+    Arial,
+    "Noto Sans JP",
+    sans-serif;
+  background: radial-gradient(circle at top, #f7f8ff, #d9e4ff);
+  color: #222;
+}
+
+.jp-name {
+  color: #000000;
+}
+/* ------------------------------
+   全体レイアウト
+------------------------------ */
+
+.pokedex {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+}
+
+/* ------------------------------
+   ヘッダー
+------------------------------ */
+.header {
+  background: linear-gradient(90deg, #ee1515, #fcb045);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.logo-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.site-title {
+  font-size: 1.6rem;
+  margin: 0;
+  letter-spacing: 0.1em;
+}
+
+.site-subtitle {
+  font-size: 0.8rem;
+  margin: 0.1rem 0 0;
+  opacity: 0.9;
+}
+
+/* ------------------------------
+   検索フォーム（デザインのみ）
+------------------------------ */
+.search-area {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem 1.25rem;
+  padding: 1rem 1.25rem 1.25rem;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  box-shadow: 0 2px 10px rgba(20, 20, 60, 0.1);
+  backdrop-filter: blur(6px);
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field-group label,
+.field-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.field-group input,
+.field-group select {
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
+  border: 1px solid #ccd4ff;
+  font-size: 0.9rem;
+  outline: none;
+  background: #f7f8ff;
+}
+
+.field-group input:focus,
+.field-group select:focus {
+  border-color: #5a7dff;
+  box-shadow: 0 0 0 2px rgba(90, 125, 255, 0.3);
+}
+
+.type-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+  border-radius: 999px;
+  color: #fff;
+  background: #999;
+  user-select: none;
+}
+
+.btn-submit {
+  grid-column: 1 / -1;
+  justify-self: flex-end;
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: linear-gradient(120deg, #ff8a00, #ff3d3d);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(255, 61, 61, 0.4);
+}
+
+.btn-submit:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+/* ------------------------------
+   一覧セクション
+------------------------------ */
+.section-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #333;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+/* ------------------------------
+   ポケモンカード
+------------------------------ */
+.pokemon-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 0.85rem 0.9rem 1rem;
+  box-shadow: 0 4px 12px rgba(15, 25, 80, 0.12);
+  border: 1px solid rgba(240, 240, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.pokemon-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image: radial-gradient(circle at 0 0, #fff, transparent 55%);
+  pointer-events: none;
+}
+
+.card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  position: relative;
+  z-index: 1;
+}
+
+.dex-no {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff5f5;
+}
+
+.jp-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.en-name {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+.card-body {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 0.6rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.image-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  background: #f3f5ff;
+  border: 1px dashed #c5cff8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: #a1a7d9;
+  text-transform: uppercase;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.type-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.type-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.type-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.12rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: #fff;
+}
+
+.description {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+/* ------------------------------
+   タイプごとのカラー
+------------------------------ */
+
+/* カードの縁どり */
+.pokemon-card.type-grass {
+  box-shadow: 0 4px 18px rgba(88, 203, 132, 0.35);
+}
+
+.pokemon-card.type-fire {
+  box-shadow: 0 4px 18px rgba(255, 126, 95, 0.35);
+}
+
+.pokemon-card.type-water {
+  box-shadow: 0 4px 18px rgba(82, 167, 255, 0.35);
+}
+
+.pokemon-card.type-electric {
+  box-shadow: 0 4px 18px rgba(255, 214, 92, 0.4);
+}
+
+/* タイプバッジ・チップの色 */
+.type-normal {
+  background: #a8a77a;
+}
+.type-fire {
+  background: #ee8130;
+}
+.type-water {
+  background: #6390f0;
+}
+.type-electric {
+  background: #f7d02c;
+  color: #333;
+}
+.type-grass {
+  background: #7ac74c;
+}
+.type-ice {
+  background: #96d9d6;
+  color: #333;
+}
+.type-fighting {
+  background: #c22e28;
+}
+.type-poison {
+  background: #a33ea1;
+}
+.type-ground {
+  background: #e2bf65;
+  color: #333;
+}
+.type-flying {
+  background: #a98ff3;
+}
+.type-psychic {
+  background: #f95587;
+}
+.type-bug {
+  background: #a6b91a;
+}
+.type-rock {
+  background: #b6a136;
+}
+.type-ghost {
+  background: #735797;
+}
+.type-dragon {
+  background: #6f35fc;
+}
+.type-dark {
+  background: #705746;
+}
+.type-steel {
+  background: #b7b7ce;
+  color: #333;
+}
+.type-fairy {
+  background: #d685ad;
+  color: #333;
+}
+
+/* ------------------------------
+   フッター
+------------------------------ */
+.footer {
+  margin-top: auto;
+  padding: 0.8rem 1rem 1.2rem;
+  font-size: 0.75rem;
+  text-align: center;
+  color: #666;
+}
+
+/* ------------------------------
+   レスポンシブ調整
+------------------------------ */
+@media (max-width: 640px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card-body {
+    grid-template-columns: 1fr;
+  }
+
+  .image-placeholder {
+    max-width: 140px;
+    margin: 0 auto;
+  }
+
+  .btn-submit {
+    justify-self: stretch;
+    text-align: center;
+  }
+}
+
+.status {
+  list-style: none;
+  padding: 0;
+}
+
+.status li {
+  background: #eee;
+  margin: 5px 0;
+  padding: 6px;
+  border-radius: 5px;
+}
+
+.evolution {
+  margin-top: 20px;
+}
+
+.evolution img {
+  width: 120px;
+}
+
+.evolution a {
+  text-decoration: none;
+  color: #333;
+}
+
+/* ==============================
+   ポケモン詳細ページ
+============================== */
+
+.detail-card {
+  max-width: 520px;
+  margin: 0 auto 1.5rem;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 6px 20px rgba(20, 30, 80, 0.15);
+}
+
+.detail-header {
+  text-align: center;
+}
+
+.detail-name {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+}
+
+.detail-types {
+  margin-top: 0.4rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.detail-image {
+  margin: 1.2rem auto;
+  width: 180px;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  background: #f3f5ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-image img {
+  width: 100%;
+}
+
+.detail-description {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.detail-section {
+  margin-top: 1.5rem;
+}
+
+.detail-section h3 {
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 0.6rem;
+}
+
+/* ステータスバー */
+.status-bars {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.status-bars li {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+}
+
+.status-bars div {
+  background: #e8ecff;
+  border-radius: 999px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.status-bars em {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #5a7dff, #8fa6ff);
+  border-radius: 999px;
+}
+
+/* =========================
+   進化チェーン（横並び）
+========================= */
+
+.evolution-chain {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.evolution-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.evolution-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  text-decoration: none;
+  color: #333;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.evolution-card img {
+  width: 96px;
+  height: 96px;
+}
+
+.evolution-card span {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.evolution-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* 今見ているポケモン */
+.evolution-card.current {
+  outline: 3px solid #ff3d3d;
+  background: #fff5f5;
+}
+
+/* 矢印 */
+.evolution-arrow {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #aaa;
+}
+
+/* スマホ対応 */
+@media (max-width: 600px) {
+  .evolution-chain {
+    justify-content: center;
+  }
+
+  .evolution-arrow {
+    transform: rotate(90deg);
+  }
+}
+
+/* 戻るボタン */
+.back-btn {
+  display: inline-block;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 0.85rem;
+  text-decoration: none;
+  color: #5a7dff;
+}
+
+/* =========================
+   タイプバッジ操作UI
+========================= */
+
+.type-badge {
+  cursor: pointer; /* ← マウスを指に */
+  user-select: none;
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease,
+    box-shadow 0.15s ease,
+    opacity 0.15s ease;
+}
+
+/* ホバー時 */
+.type-badge:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* 押した瞬間 */
+.type-badge:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+
+/* 選択中（JSで .active を付ける想定） */
+.type-badge.active {
+  outline: 3px solid #333;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9);
+}
+
+/* 他のタイプが非選択のとき薄くする用（任意） */
+.type-badge.dim {
+  opacity: 0.35;
+}
